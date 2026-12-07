@@ -518,6 +518,30 @@ h3 {
     transition: transform .25s, box-shadow .25s
 }
 
+/* Every card in a row as tall as the tallest - a name on one line or two -
+   its link at the bottom of each. */
+.games-grid > .game-card-link {
+    display: flex
+}
+
+.games-grid .game-card:not(.coming-soon) {
+    display: flex;
+    flex-direction: column;
+    width: 100%
+}
+
+.games-grid .game-card:not(.coming-soon) .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start
+}
+
+.games-grid .game-card:not(.coming-soon) .card-body .text-link {
+    margin-top: auto;
+    padding-top: 10px
+}
+
 .game-card-link:hover .game-card {
     transform: translateY(-6px);
     box-shadow: var(--shadow)
@@ -1079,9 +1103,84 @@ h3 {
         order: -1
     }
 
+    /* Phones: compact cards so stacked lists don't stretch the page.
+       Game cards put a small icon beside the text; feature cards put the emoji beside the title. */
+    .games-grid,
+    .features-grid {
+        gap: 12px
+    }
+
+    .games-grid .game-card:not(.coming-soon) {
+        flex-direction: row;
+        align-items: center
+    }
+
     .game-card > img {
-        width: min(280px, 72vw);
-        margin: 24px auto 0
+        flex: 0 0 auto;
+        width: 92px;
+        margin: 16px 0 16px 16px;
+        border-radius: 20px
+    }
+
+    .game-card-link .card-body {
+        padding: 16px
+    }
+
+    .game-card-link h3 {
+        font-size: 1.05rem;
+        margin: 8px 0 4px
+    }
+
+    .game-card-link .card-body p {
+        font-size: .9rem;
+        margin: 0
+    }
+
+    .game-card-link .text-link-lg {
+        font-size: 1rem
+    }
+
+    .feature {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        column-gap: 14px;
+        align-items: start;
+        padding: 16px 18px
+    }
+
+    .feature-icon {
+        grid-row: span 2;
+        font-size: 1.5rem;
+        padding-top: 2px
+    }
+
+    .feature h3 {
+        margin: 0 0 4px
+    }
+
+    /* Game Policies: the three legal links flow side by side and wrap, instead of one per line. */
+    .policy-block .games-grid .game-card .card-body {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 6px 18px;
+        padding: 16px
+    }
+
+    .policy-block .card-body h3 {
+        flex-basis: 100%;
+        font-size: 1.05rem;
+        margin: 2px 0 0
+    }
+
+    .policy-block .card-body p {
+        margin: 0;
+        font-size: .9rem
+    }
+
+    .policy-block .games-grid .game-card .card-body .text-link {
+        margin-top: 0;
+        padding-top: 0
     }
 
     .hero-copy .lead {
