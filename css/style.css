@@ -834,6 +834,90 @@ h3 {
     opacity: 1
 }
 
+.js .carousel-track img {
+    cursor: zoom-in
+}
+
+/* Full-screen screenshot viewer, built by script.js. Always dark, so screenshots stand out in both themes. */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 64px 88px 56px;
+    background: rgba(2, 6, 23, .95)
+}
+
+.lightbox[hidden] {
+    display: none
+}
+
+.lightbox-open {
+    overflow: hidden
+}
+
+.lightbox-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 14px;
+    user-select: none
+}
+
+.lightbox-btn {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0 0 4px;
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 50%;
+    background: rgba(30, 41, 59, .85);
+    color: #f8fafc;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: .2s
+}
+
+.lightbox-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent)
+}
+
+.lightbox-close {
+    top: 12px;
+    right: 12px
+}
+
+.lightbox-prev,
+.lightbox-next {
+    top: 50%;
+    transform: translateY(-50%)
+}
+
+.lightbox-prev {
+    left: 20px
+}
+
+.lightbox-next {
+    right: 20px
+}
+
+.lightbox-count {
+    position: absolute;
+    bottom: 16px;
+    left: 0;
+    right: 0;
+    margin: 0;
+    text-align: center;
+    font-size: .9rem;
+    color: #94a3b8
+}
+
 .stars {
     color: var(--stars);
     letter-spacing: .08em
@@ -1258,6 +1342,36 @@ h3 {
 
     .carousel-dots button[aria-current="true"] {
         width: 20px
+    }
+
+    /* Phones: the image gets the full width; arrows sit at the bottom, around the counter. */
+    .lightbox {
+        padding: 64px 12px 84px
+    }
+
+    .lightbox-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 1.8rem
+    }
+
+    .lightbox-prev,
+    .lightbox-next {
+        top: auto;
+        bottom: 18px;
+        transform: none
+    }
+
+    .lightbox-prev {
+        left: 24px
+    }
+
+    .lightbox-next {
+        right: 24px
+    }
+
+    .lightbox-count {
+        bottom: 30px
     }
 
     .faq summary {

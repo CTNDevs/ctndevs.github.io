@@ -65,6 +65,90 @@
     document.querySelectorAll('main section[id]').forEach(section => active.observe(section));
   }
 
+  // Full-screen viewer for carousel screenshots: arrows, swipe and the keyboard move between images and
+  // loop around. Opening it adds a history entry, so the browser's or the phone's Back button closes the
+  // viewer and leaves the visitor on the same page; closing it any other way removes that entry again.
+  const lightbox = (() => {
+    let box, image, counter, images = [], index = 0, onClose, returnFocus, touchX;
+
+    const button = (className, label, text, action) => {
+      const element = document.createElement('button');
+      element.type = 'button';
+      element.className = `lightbox-btn ${className}`;
+      element.setAttribute('aria-label', label);
+      element.innerHTML = `<span aria-hidden="true">${text}</span>`;
+      element.addEventListener('click', action);
+      return element;
+    };
+
+    const show = i => {
+      index = (i + images.length) % images.length;
+      image.src = images[index].currentSrc || images[index].src;
+      image.alt = images[index].alt;
+      counter.textContent = `${index + 1} / ${images.length}`;
+    };
+
+    const hide = () => {
+      if (!box || box.hidden) return;
+      box.hidden = true;
+      root.classList.remove('lightbox-open');
+      onClose?.(index);
+      returnFocus?.focus({ preventScroll: true });
+    };
+
+    const close = () => {
+      if (history.state?.lightbox) history.back();
+      else hide();
+    };
+
+    const build = () => {
+      box = document.createElement('div');
+      box.className = 'lightbox';
+      box.hidden = true;
+      box.setAttribute('role', 'dialog');
+      box.setAttribute('aria-modal', 'true');
+      box.setAttribute('aria-label', 'Screenshot viewer');
+      image = document.createElement('img');
+      image.className = 'lightbox-image';
+      counter = document.createElement('p');
+      counter.className = 'lightbox-count';
+      box.append(
+        image,
+        button('lightbox-close', 'Close', '×', close),
+        button('lightbox-prev', 'Previous screenshot', '‹', () => show(index - 1)),
+        button('lightbox-next', 'Next screenshot', '›', () => show(index + 1)),
+        counter
+      );
+      // A click on the dark backdrop (not on the image or a button) closes the viewer.
+      box.addEventListener('click', event => { if (event.target === box) close(); });
+      box.addEventListener('touchstart', event => { touchX = event.touches[0].clientX; }, { passive: true });
+      box.addEventListener('touchend', event => {
+        const dx = event.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+      addEventListener('keydown', event => {
+        if (box.hidden) return;
+        if (event.key === 'Escape') close();
+        else if (event.key === 'ArrowLeft') show(index - 1);
+        else if (event.key === 'ArrowRight') show(index + 1);
+      });
+      addEventListener('popstate', hide);
+      document.body.append(box);
+    };
+
+    return (list, start, closed) => {
+      if (!box) build();
+      images = list;
+      onClose = closed;
+      returnFocus = document.activeElement;
+      show(start);
+      box.hidden = false;
+      root.classList.add('lightbox-open');
+      history.pushState({ lightbox: true }, '');
+      box.querySelector('.lightbox-close').focus({ preventScroll: true });
+    };
+  })();
+
   // Screenshot carousels: arrows and swipe move one image and loop around; dots show the first visible image.
   // A copy of the images is added before and after the originals, so going past either end shows the
   // other end; once scrolling stops, the track jumps silently back to the same image in the originals.
@@ -120,6 +204,21 @@
       dot.addEventListener('click', () => goTo(position() - (position() % count) + i));
       return dot;
     }));
+
+    // Clicking any image (original or copy) opens the viewer on it; closing scrolls the carousel to
+    // the image that was last shown.
+    const open = slide => lightbox(originals, slides.indexOf(slide) % count, i => goTo(count + i));
+    slides.forEach(slide => slide.addEventListener('click', () => open(slide)));
+    originals.forEach(slide => {
+      slide.tabIndex = 0;
+      slide.setAttribute('role', 'button');
+      slide.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          open(slide);
+        }
+      });
+    });
 
     prev.addEventListener('click', () => goTo(position() - 1));
     next.addEventListener('click', () => goTo(position() + 1));
