@@ -144,12 +144,25 @@
             <span><strong>PEGI 3</strong></span>
           </p>
           <div class="button-row social-row" aria-label="Follow PuzzleMe">
-            <a class="button button-social" href="https://www.tiktok.com/@puzzleme.jigsawpuzzle" target="_blank" rel="noopener noreferrer">TikTok <span aria-hidden="true">↗</span></a>
-            <a class="button button-social" href="https://www.youtube.com/@puzzleme.jigsawpuzzle" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a>
+            <a class="button button-social" href="https://www.tiktok.com/@ctndevs" target="_blank" rel="noopener noreferrer">TikTok <span aria-hidden="true">↗</span></a>
+            <a class="button button-social" href="https://www.youtube.com/@ctndevs" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a>
             <a class="button button-social" href="https://www.facebook.com/puzzlemejigsawpuzzle" target="_blank" rel="noopener noreferrer">Facebook <span aria-hidden="true">↗</span></a>
-            <a class="button button-social" href="https://www.instagram.com/puzzleme.jigsawpuzzle/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
-            <a class="button button-social" href="https://www.threads.com/@puzzleme.jigsawpuzzle" target="_blank" rel="noopener noreferrer">Threads <span aria-hidden="true">↗</span></a>
+            <a class="button button-social" href="https://www.instagram.com/ctndevs/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+            <a class="button button-social" href="https://www.threads.com/@ctndevs" target="_blank" rel="noopener noreferrer">Threads <span aria-hidden="true">↗</span></a>
           </div>
+          <!-- PixelPicked listing badge, in both themes: the stylesheet shows the one that matches
+               html[data-theme].
+
+               The images are local copies of their live badge, not the api.pixelpicked.com URLs
+               their embed code points to. Loading those would send every visitor's IP address to
+               PixelPicked on page load, which the site's privacy note says does not happen. The
+               cost is that the like/follower counts on the badge are a snapshot: refresh both files
+               now and then from
+               https://api.pixelpicked.com/api/badges/1Q2k0O9U2na/live.png?theme=dark (and =light). -->
+          <a class="pixelpicked-badge" href="https://pixelpicked.com/game/1Q2k0O9U2na/puzzleme-photo-jigsaw-puzzle" target="_blank" rel="noopener">
+            <img class="pixelpicked-dark" src="../images/pixelpicked-badge-dark.png" width="250" height="54" alt="Approved on PixelPicked" loading="lazy">
+            <img class="pixelpicked-light" src="../images/pixelpicked-badge-light.png" width="250" height="54" alt="Approved on PixelPicked" loading="lazy">
+          </a>
         </div>
         <div class="hero-art reveal">
           <img src="images/icon.webp" alt="PuzzleMe app icon" width="512" height="512" fetchpriority="high">
